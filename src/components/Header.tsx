@@ -1,13 +1,28 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 export const Header = () => {
   return (
     <header>
-      <Link to="/">#VANLIFE</Link>
+      <NavLink to="/">#VANLIFE</NavLink>
       <nav>
-        <Link to="/about">About</Link>
-        <Link to="/vans">Vans</Link>
-        <Link to="/host">Host</Link>
+        <NavLink
+          to="/about"
+          className={({ isActive }) => (isActive ? "active-link" : undefined)}
+        >
+          About
+        </NavLink>
+        <NavLink
+          to="/vans"
+          className={({ isActive }) => (isActive ? "active-link" : undefined)}
+        >
+          Vans
+        </NavLink>
+        <NavLink
+          to="/host"
+          className={({ isActive }) => (isActive ? "active-link" : undefined)}
+        >
+          Host
+        </NavLink>
       </nav>
     </header>
   );

@@ -9,6 +9,8 @@ import { Income } from "./pages/host/Income";
 import { Review } from "./pages/host/Review";
 import { HostLayout } from "./components/HostLayout";
 import { Dashboard } from "./pages/host/Dashboard";
+import { HostVans } from "./pages/host/HostVans";
+import { HostVanDetail } from "./pages/host/HostVanDetail";
 
 export default function App() {
   return (
@@ -16,14 +18,19 @@ export default function App() {
       <StrictMode>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Home></Home>} />
-            <Route path="/about" element={<About></About>} />
-            <Route path="/vans" element={<Vans></Vans>} />
-            <Route path="/vans/:id" element={<VanDetail />} />
+            <Route index element={<Home></Home>} />
+            <Route path="about" element={<About></About>} />
+            <Route path="vans" element={<Vans></Vans>} />
+            <Route path="vans/:id" element={<VanDetail />} />
             <Route path="/host" element={<HostLayout></HostLayout>}>
-              <Route path="/host" element={<Dashboard></Dashboard>} />
-              <Route path="/host/income" element={<Income></Income>} />
-              <Route path="/host/review" element={<Review></Review>} />
+              <Route index element={<Dashboard></Dashboard>} />
+              <Route path="income" element={<Income></Income>} />
+              <Route path="review" element={<Review></Review>} />
+              <Route path="vans" element={<HostVans></HostVans>} />
+              <Route
+                path="vans/:id"
+                element={<HostVanDetail></HostVanDetail>}
+              />
             </Route>
           </Route>
         </Routes>
